@@ -1,437 +1,129 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Iris AI Classifier</title>
+<title>Iris Classifier</title>
+
+<!-- ÍCONE DA PÁGINA -->
+<link rel="icon" href="assets/icons/iris.svg" type="image/svg+xml">
+
+<!-- FONTE -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<style>
+<link rel="stylesheet" href="assets/css/style.css">
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Poppins',sans-serif;
-    height:100vh;
-    overflow:hidden;
-    background:#08121d;
-    position:relative;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-/* BACKGROUND */
-
-.background{
-    position:absolute;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-}
-
-.glow{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(90px);
-    opacity:0.5;
-}
-
-.glow1{
-    width:400px;
-    height:400px;
-    background:#5eead4;
-    top:-100px;
-    left:-100px;
-}
-
-.glow2{
-    width:350px;
-    height:350px;
-    background:#7c3aed;
-    bottom:-120px;
-    right:-100px;
-}
-
-.glow3{
-    width:300px;
-    height:300px;
-    background:#0ea5e9;
-    top:40%;
-    left:50%;
-    transform:translate(-50%,-50%);
-}
-
-/* PETALAS */
-
-.petala{
-    position:absolute;
-    top:-50px;
-    width:18px;
-    height:18px;
-    background:rgba(255,192,203,0.8);
-    border-radius:50% 0 50% 0;
-    animation:cair linear infinite;
-}
-
-.petala:nth-child(1){left:5%;animation-duration:8s;}
-.petala:nth-child(2){left:15%;animation-duration:10s;}
-.petala:nth-child(3){left:25%;animation-duration:7s;}
-.petala:nth-child(4){left:35%;animation-duration:9s;}
-.petala:nth-child(5){left:50%;animation-duration:11s;}
-.petala:nth-child(6){left:65%;animation-duration:8s;}
-.petala:nth-child(7){left:80%;animation-duration:10s;}
-.petala:nth-child(8){left:92%;animation-duration:12s;}
-
-@keyframes cair{
-
-    0%{
-        transform:translateY(-50px) rotate(0deg);
-    }
-
-    100%{
-        transform:translateY(110vh) rotate(360deg);
-    }
-}
-
-/* CARD */
-
-.card{
-
-    width:480px;
-
-    background:rgba(15,23,42,0.75);
-
-    border:1px solid rgba(255,255,255,0.1);
-
-    backdrop-filter:blur(18px);
-
-    border-radius:28px;
-
-    padding:35px;
-
-    position:relative;
-
-    z-index:10;
-
-    box-shadow:
-    0 0 40px rgba(0,0,0,0.4),
-    inset 0 0 20px rgba(255,255,255,0.03);
-}
-
-.logo{
-
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:25px;
-}
-
-.logo-icon{
-
-    width:55px;
-    height:55px;
-
-    border-radius:18px;
-
-    background:linear-gradient(135deg,#5eead4,#7c3aed);
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    font-size:28px;
-}
-
-.logo-text h1{
-
-    color:white;
-    font-size:24px;
-    font-weight:600;
-}
-
-.logo-text p{
-
-    color:#94a3b8;
-    font-size:13px;
-}
-
-/* IMAGEM */
-
-.image-container{
-
-    position:relative;
-    margin-bottom:25px;
-}
-
-.image-container img{
-
-    width:100%;
-    height:240px;
-    object-fit:cover;
-
-    border-radius:22px;
-}
-
-.overlay{
-
-    position:absolute;
-    inset:0;
-
-    border-radius:22px;
-
-    background:linear-gradient(
-        to top,
-        rgba(0,0,0,0.7),
-        rgba(0,0,0,0.1)
-    );
-}
-
-.overlay-text{
-
-    position:absolute;
-    bottom:20px;
-    left:20px;
-}
-
-.overlay-text h2{
-
-    color:white;
-    font-size:24px;
-}
-
-.overlay-text p{
-
-    color:#cbd5e1;
-    font-size:14px;
-}
-
-/* INPUT */
-
-.label{
-
-    color:#cbd5e1;
-    margin-bottom:12px;
-    font-size:15px;
-}
-
-.input-box{
-
-    position:relative;
-}
-
-input{
-
-    width:100%;
-    padding:16px;
-
-    border:none;
-
-    border-radius:16px;
-
-    background:rgba(255,255,255,0.05);
-
-    color:white;
-
-    font-size:16px;
-
-    outline:none;
-
-    transition:0.3s;
-
-    border:1px solid rgba(255,255,255,0.08);
-}
-
-input:focus{
-
-    border:1px solid #5eead4;
-
-    box-shadow:0 0 15px rgba(94,234,212,0.3);
-}
-
-/* BUTTON */
-
-button{
-
-    width:100%;
-
-    margin-top:20px;
-
-    padding:16px;
-
-    border:none;
-
-    border-radius:16px;
-
-    background:linear-gradient(
-        135deg,
-        #5eead4,
-        #7c3aed
-    );
-
-    color:white;
-
-    font-size:16px;
-    font-weight:600;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-button:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:0 10px 25px rgba(124,58,237,0.35);
-}
-
-/* RESULTADO */
-
-.resultado{
-
-    margin-top:25px;
-
-    padding:18px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.05);
-
-    border:1px solid rgba(255,255,255,0.06);
-
-    display:none;
-}
-
-.resultado h3{
-
-    color:white;
-    margin-bottom:8px;
-}
-
-.resultado p{
-
-    color:#cbd5e1;
-}
-
-.species{
-
-    margin-top:12px;
-
-    font-size:26px;
-
-    font-weight:700;
-
-    color:#5eead4;
-}
-
-/* SCORE */
-
-.score{
-
-    margin-top:18px;
-
-    display:flex;
-    justify-content:space-between;
-
-    color:#94a3b8;
-
-    font-size:14px;
-}
-
-</style>
 </head>
 
 <body>
 
-<div class="background">
+<!-- GLOW -->
 
-    <div class="glow glow1"></div>
-    <div class="glow glow2"></div>
-    <div class="glow glow3"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
 
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
-    <div class="petala"></div>
+<!-- PETALAS -->
 
-</div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+<div class="petala"></div>
+
+<!-- CARD -->
 
 <div class="card">
 
-    <div class="logo">
+    <!-- HEADER -->
 
-        <div class="logo-icon">
+    <div class="header">
+
+        <div class="logo">
             🌸
         </div>
 
-        <div class="logo-text">
+        <div class="header-text">
+
             <h1>Iris Classifier</h1>
-            <p>Sistema Especialista com Árvore de Decisão</p>
+
+            <p>
+                Sistema Especialista • Árvore de Decisão
+            </p>
+
         </div>
 
     </div>
 
-    <div class="image-container">
+    <!-- IMAGEM -->
+
+    <div class="image-box">
 
         <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop">
 
         <div class="overlay"></div>
 
-        <div class="overlay-text">
+        <div class="overlay-content">
 
-            <h2>Classifique Flores</h2>
+            <h2>Machine Learning</h2>
 
-            <p>Machine Learning • Decision Tree</p>
+            <p>
+                Classificação Inteligente de Flores
+            </p>
 
         </div>
 
     </div>
 
+    <!-- INPUT -->
+
     <div class="label" id="pergunta">
+
         Digite o comprimento da pétala
-    </div>
-
-    <div class="input-box">
-
-        <input
-        type="number"
-        step="0.1"
-        id="valor"
-        placeholder="Ex: 1.4">
 
     </div>
 
-    <button onclick="proximaPergunta()">
+    <input
+    type="number"
+    step="0.1"
+    id="valor"
+    placeholder="Ex: 1.4">
+
+    <!-- BOTÃO -->
+
+    <button onclick="continuarPergunta()">
+
         Continuar
+
     </button>
+
+    <!-- RESULTADO -->
 
     <div class="resultado" id="resultado">
 
         <h3>Resultado da Classificação</h3>
 
         <p>
-            O sistema especialista identificou:
+            O sistema identificou a espécie:
         </p>
 
-        <div class="species" id="species"></div>
+        <div class="especie" id="especie"></div>
 
     </div>
 
-    <div class="score">
+    <!-- FOOTER -->
+
+    <div class="footer">
 
         <span id="pontuacao">
             Pontos: 0
@@ -445,82 +137,7 @@ button:hover{
 
 </div>
 
-<script>
-
-let etapa = 0;
-
-let petalaComprimento = 0;
-
-let score = 0;
-
-function proximaPergunta(){
-
-    let valor = document.getElementById("valor").value;
-
-    if(valor === ""){
-
-        alert("Digite um valor.");
-
-        return;
-    }
-
-    if(etapa === 0){
-
-        petalaComprimento = parseFloat(valor);
-
-        document.getElementById("pergunta").innerHTML =
-        "Digite a largura da pétala";
-
-        document.getElementById("valor").value = "";
-
-        document.getElementById("valor").placeholder =
-        "Ex: 0.2";
-
-        etapa = 1;
-
-    }else{
-
-        let largura = parseFloat(valor);
-
-        let especie = "";
-
-        if(petalaComprimento <= 2.45){
-
-            especie = "🌸 IRIS SETOSA";
-
-        }else if(largura <= 1.75){
-
-            especie = "🌺 IRIS VERSICOLOR";
-
-        }else{
-
-            especie = "🌼 IRIS VIRGINICA";
-        }
-
-        document.getElementById("resultado").style.display =
-        "block";
-
-        document.getElementById("species").innerHTML =
-        especie;
-
-        score += 10;
-
-        document.getElementById("pontuacao").innerHTML =
-        "Pontos: " + score;
-
-        document.getElementById("pergunta").innerHTML =
-        "Digite o comprimento da pétala";
-
-        document.getElementById("valor").value = "";
-
-        document.getElementById("valor").placeholder =
-        "Ex: 1.4";
-
-        etapa = 0;
-    }
-}
-
-</script>
+<script src="assets/js/app.js"></script>
 
 </body>
 </html>
