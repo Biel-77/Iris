@@ -1,4 +1,4 @@
-**Iris Classifier**
+**Iris Classifier - Disciplina de Ciência de Dados**
 
 Uma pequena aplicação front-end que demonstra um classificador simples para flores Iris usando regras de decisão. Este projeto é pensado para estudo e apresentação — interface bonita, interativa e leve.
 
