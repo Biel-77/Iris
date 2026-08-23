@@ -52,7 +52,3 @@ python -m http.server 8000
 **Licença**:
 
 - Livre para estudo e uso educacional. Cite o autor ao reutilizar.
-
-**Contato**:
-
-- Informe se quiser que eu gere favicons raster, um `README` em inglês, ou um deploy simples.
